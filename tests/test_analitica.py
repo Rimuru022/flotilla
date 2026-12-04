@@ -19,10 +19,10 @@ def conn():
     c.execute("INSERT INTO clientes VALUES (1, 'Cliente Uno', 'AAA010101AAA', 'Logística', 'Puebla', '2025-01-01')")
     c.execute("INSERT INTO clientes VALUES (2, 'Cliente Dos', 'BBB010101BBB', 'Retail', 'Puebla', '2025-01-01')")
     # Unidad 1: costo 360,000, residual 120,000 a 60 meses -> depreciación 4,000/mes.
-    c.execute("""INSERT INTO unidades VALUES (1, 'AAA-111-A', 'Nissan', 'NP300', 2026, 'Pickup', 360000,
+    c.execute("""INSERT INTO unidades VALUES (1, 'AAA-111-A', 'Pickup', 'de trabajo', 2026, 'Pickup', 360000,
                  '2026-01-01', 60, 120000, 'arrendada', NULL, NULL)""")
     # Unidad 2: disponible, sin contrato, comprada antes de la ventana.
-    c.execute("""INSERT INTO unidades VALUES (2, 'BBB-222-B', 'Kia', 'Seltos', 2025, 'SUV', 300000,
+    c.execute("""INSERT INTO unidades VALUES (2, 'BBB-222-B', 'SUV', 'compacta', 2025, 'SUV', 300000,
                  '2025-06-10', 60, 90000, 'disponible', NULL, NULL)""")
     c.execute("""INSERT INTO contratos VALUES (1, 'AR-1', 1, 1, '2026-01-01', 36, 10000, 2500, 0.18, 200000,
                  'vigente', '2029-01-01')""")

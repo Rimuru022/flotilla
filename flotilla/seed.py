@@ -16,22 +16,22 @@ EMPRESA = "Arrendadora Demo del Centro"
 TASA_FONDEO = 0.115          # costo anual del dinero con que se compran las unidades
 HISTORIA_MESES = 48
 
-# marca, modelo, categoría, precio de lista sin IVA, mantenimiento base por servicio
+# tipo, versión (sin marcas: la demo no nombra a nadie), categoría, precio de lista sin IVA, mantenimiento base por servicio
 CATALOGO = [
-    ("Nissan", "Versa Sense", "Sedán", 285_000, 3_400),
-    ("Chevrolet", "Aveo LS", "Sedán", 255_000, 3_200),
-    ("Volkswagen", "Virtus", "Sedán", 335_000, 3_900),
-    ("Toyota", "Corolla", "Sedán", 410_000, 4_100),
-    ("Nissan", "Kicks", "SUV", 385_000, 4_300),
-    ("Kia", "Seltos", "SUV", 430_000, 4_500),
-    ("Mazda", "CX-5", "SUV", 565_000, 5_200),
-    ("Toyota", "RAV4", "SUV", 625_000, 5_400),
-    ("Nissan", "NP300", "Pickup", 405_000, 5_600),
-    ("Toyota", "Hilux", "Pickup", 565_000, 6_100),
-    ("Ford", "Ranger", "Pickup", 615_000, 6_300),
-    ("Chevrolet", "Tornado Van", "Van", 295_000, 4_800),
-    ("Nissan", "Urvan", "Van", 655_000, 7_400),
-    ("Toyota", "Hiace", "Van", 785_000, 7_900),
+    ("Sedán", "compacto", "Sedán", 285_000, 3_400),
+    ("Sedán", "subcompacto", "Sedán", 255_000, 3_200),
+    ("Sedán", "mediano", "Sedán", 335_000, 3_900),
+    ("Sedán", "ejecutivo", "Sedán", 410_000, 4_100),
+    ("SUV", "subcompacta", "SUV", 385_000, 4_300),
+    ("SUV", "compacta", "SUV", 430_000, 4_500),
+    ("SUV", "mediana", "SUV", 565_000, 5_200),
+    ("SUV", "familiar", "SUV", 625_000, 5_400),
+    ("Pickup", "de trabajo", "Pickup", 405_000, 5_600),
+    ("Pickup", "doble cabina", "Pickup", 565_000, 6_100),
+    ("Pickup", "doble cabina 4x4", "Pickup", 615_000, 6_300),
+    ("Van", "de carga ligera", "Van", 295_000, 4_800),
+    ("Van", "de pasajeros", "Van", 655_000, 7_400),
+    ("Van", "de pasajeros larga", "Van", 785_000, 7_900),
 ]
 # Demanda por categoría (pesos relativos al elegir qué comprar)
 PESO_CATEGORIA = {"Sedán": 4, "SUV": 3, "Pickup": 4, "Van": 2}
@@ -260,7 +260,7 @@ def generar(conn, corte=None, semilla=2026):
         n = 0
         prox_mtto = fin.MESES_ENTRE_SERVICIOS
         while m <= hasta:
-            def dia():
+            def dia(m=m, hasta=hasta):
                 return min(m.replace(day=rng.randint(1, 28)), hasta).isoformat()
             conn.execute("INSERT INTO gastos (unidad_id, fecha, tipo, monto, descripcion) VALUES (?,?,?,?,?)",
                          (u["id"], m.isoformat(), "seguro", round(u["costo"] * fin.SEGURO_ANUAL_PCT / 12, 2), "Póliza amplia (prorrata mensual)"))

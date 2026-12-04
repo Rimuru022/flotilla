@@ -3,7 +3,7 @@
 Rentabilidad por unidad, cartera vencida y cotizador para una arrendadora de vehículos (arrendamiento puro).
 Incluye un asistente en español que contesta preguntas de negocio con datos y un servidor MCP para usarlo desde Claude Code.
 
-**Demo en vivo:** `https://<dominio-del-demo>` (empresa y cifras ficticias; se regeneran cada noche).
+**Demo en vivo:** https://demo-originacion.otomatelabs.com/tablero (empresa y cifras ficticias; se regeneran cada noche).
 
 ## Qué resuelve
 
@@ -52,7 +52,7 @@ Para probarlo: abre el repositorio con `claude`, acepta el servidor MCP y pregun
 
 ## Cómo se verificó
 
-La suite tiene 104 pruebas (`uv run pytest -q`):
+La suite tiene 107 pruebas (`uv run pytest -q`):
 
 - **Fórmulas contra valores externos o propiedades.** El pago de un préstamo de libro coincide con cualquier calculadora financiera.
   El valor presente de las rentas más el del residual regresa al precio, y la TIR del flujo regresa la tasa pactada.

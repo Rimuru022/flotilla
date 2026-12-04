@@ -6,7 +6,6 @@
 """
 import argparse
 import json
-import os
 import sqlite3
 import tempfile
 from datetime import date
@@ -54,7 +53,7 @@ def main(argv=None):
             r = asistente.preguntar(consultas.conexion_lectura(), a.pregunta)
         except asistente.AsistenteNoDisponible as e:
             raise SystemExit(str(e))
-        except Exception as e:  # error del proveedor tras los reintentos
+        except Exception as e:  # noqa: BLE001 - error del proveedor tras los reintentos
             raise SystemExit(f"El modelo no respondió ({type(e).__name__}). Intenta de nuevo en un momento.")
         for paso in r["pasos"]:
             print(f"  > {paso['herramienta']} {json.dumps(paso['argumentos'], ensure_ascii=False)}"

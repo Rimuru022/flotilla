@@ -129,7 +129,7 @@ def _ciclo_nocturno():
         time.sleep(max(60, (siguiente - ahora).total_seconds()))
         try:
             regenerar()
-        except Exception as e:   # nunca tumbar el servidor por la regeneración
+        except Exception as e:  # noqa: BLE001 - nunca tumbar el servidor por la regeneración
             print(f"[demo] error al regenerar: {e}", flush=True)
 
 
@@ -269,7 +269,7 @@ def api_preguntar(p: Pregunta, request: Request):
         return asistente.preguntar(conn, p.pregunta, p.historial)
     except asistente.AsistenteNoDisponible as e:
         raise HTTPException(503, str(e))
-    except Exception as e:  # error del proveedor: mensaje claro, sin traza
+    except Exception as e:  # noqa: BLE001 - error del proveedor: mensaje claro, sin traza
         print(f"[asistente] {type(e).__name__}: {e}", flush=True)
         raise HTTPException(502, "El modelo no respondió. Intenta de nuevo en un momento.")
     finally:

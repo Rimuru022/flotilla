@@ -102,13 +102,12 @@ def test_servidor_mcp_por_stdio(cliente):
     async def correr():
         params = StdioServerParameters(command=sys.executable, args=["-m", "flotilla.mcp_server"],
                                        cwd=str(RAIZ), env={**os.environ, "PYTHONPATH": str(RAIZ)})
-        async with stdio_client(params) as (r, w):
-            async with ClientSession(r, w) as s:
-                await s.initialize()
-                nombres = {t.name for t in (await s.list_tools()).tools}
-                ok = await s.call_tool("rentabilidad", {"agrupar_por": "categoria", "limite": 2})
-                mal = await s.call_tool("consultar_sql", {"sql": "DELETE FROM unidades"})
-                return nombres, json.loads(ok.content[0].text), json.loads(mal.content[0].text)
+        async with stdio_client(params) as (r, w), ClientSession(r, w) as s:
+            await s.initialize()
+            nombres = {t.name for t in (await s.list_tools()).tools}
+            ok = await s.call_tool("rentabilidad", {"agrupar_por": "categoria", "limite": 2})
+            mal = await s.call_tool("consultar_sql", {"sql": "DELETE FROM unidades"})
+            return nombres, json.loads(ok.content[0].text), json.loads(mal.content[0].text)
 
     nombres, ok, mal = asyncio.run(correr())
     assert nombres == {"resumen_flota", "rentabilidad", "cartera_vencida", "cotizar", "esquema", "consultar_sql"}

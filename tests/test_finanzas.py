@@ -7,7 +7,6 @@ import pytest
 
 from flotilla import finanzas as f
 
-
 # ─── Renta de arrendamiento ──────────────────────────────────────────────────
 
 

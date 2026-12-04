@@ -1,5 +1,6 @@
 """Invariantes del simulador: los datos del demo tienen que ser coherentes,
 porque el asistente responde sobre ellos y cualquier incoherencia se nota."""
+import itertools
 import sqlite3
 from datetime import date
 
@@ -45,7 +46,7 @@ def test_contratos_no_se_traslapan_en_la_misma_unidad(conn):
     for c in conn.execute("SELECT unidad_id, inicio, fin FROM contratos ORDER BY inicio"):
         por_unidad.setdefault(c["unidad_id"], []).append((c["inicio"], c["fin"]))
     for tramos in por_unidad.values():
-        for (_, fin_a), (ini_b, _) in zip(tramos, tramos[1:]):
+        for (_, fin_a), (ini_b, _) in itertools.pairwise(tramos):
             assert fin_a <= ini_b
 
 
@@ -94,3 +95,26 @@ def test_la_historia_del_demo_esta_presente(conn):
     vencido_90 = conn.execute("""SELECT COUNT(*) FROM cobranza WHERE pagado < monto AND vencimiento < ?""",
                               (fin.sumar_meses(CORTE, -3).isoformat(),)).fetchone()[0]
     assert vencido_90 > 0
+
+
+# Decisión de la persona dueña (2026-12-04): el repo es público y la demo no nombra a nadie,
+# tampoco marcas ni modelos de autos.
+MARCAS_REALES = ("nissan", "chevrolet", "volkswagen", "toyota", "kia", "mazda", "ford", "honda", "hyundai",
+                 "versa", "aveo", "virtus", "corolla", "kicks", "seltos", "cx-5", "rav4", "np300", "hilux",
+                 "ranger", "tornado", "urvan", "hiace")
+
+
+def test_el_catalogo_no_nombra_marcas_reales():
+    for marca, modelo, *_ in seed.CATALOGO:
+        assert not any(m in f"{marca} {modelo}".lower() for m in MARCAS_REALES), (marca, modelo)
+
+
+def test_ni_el_codigo_ni_las_pantallas_nombran_marcas_reales():
+    import re
+    from pathlib import Path
+    raiz = Path(__file__).resolve().parents[1]
+    patron = re.compile(r"\b(" + "|".join(map(re.escape, MARCAS_REALES)) + r")\b", re.IGNORECASE)
+    archivos = [raiz / "README.md", *raiz.glob("flotilla/**/*.py"), *raiz.glob("templates/**/*.html"),
+                *(p for p in raiz.glob("tests/**/*.py") if p.name != "test_seed.py")]
+    hallados = [f"{p.relative_to(raiz)}: {m.group(0)}" for p in archivos for m in patron.finditer(p.read_text())]
+    assert not hallados, hallados

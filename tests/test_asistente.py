@@ -111,7 +111,7 @@ def test_argumentos_invalidos_dan_error_legible(conn, nombre, args):
 
 
 def test_la_respuesta_nunca_lleva_raya_larga(conn):
-    m = ModeloFalso(["Las vans —las Urvan sobre todo— rinden más.\n"])
+    m = ModeloFalso(["Las vans —las de pasajeros sobre todo— rinden más.\n"])
     r = asistente.preguntar(conn, "x", cliente=m, modelo="x")
     assert "—" not in r["respuesta"]
-    assert r["respuesta"] == "Las vans -las Urvan sobre todo- rinden más."
+    assert r["respuesta"] == "Las vans -las de pasajeros sobre todo- rinden más."
